@@ -1,0 +1,1286 @@
+/* ==========================================================================
+   Variables y Tokens Semánticos (según DESIGN.md)
+   ========================================================================== */
+:root {
+  --bg-canvas: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-surface-subtle: #F1F5F9;
+  --text-main: #0F172A;
+  --text-muted: #64748B;
+  --border-default: #E2E8F0;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --ring-offset: #FFFFFF;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+
+  /* Tokens del Reloj Flip */
+  --flip-bg-top: #1E293B;
+  --flip-bg-bottom: #0F172A;
+  --flip-text: #FFFFFF;
+  --flip-shadow: 0 3px 6px -1px rgba(0, 0, 0, 0.15), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --flip-divider: rgba(0, 0, 0, 0.4);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-canvas: #0A0A0A;
+    --bg-surface: #171717;
+    --bg-surface-subtle: #262626;
+    --text-main: #FAFAFA;
+    --text-muted: #A3A3A3;
+    --border-default: #262626;
+    --primary: #6366F1;
+    --primary-hover: #818CF8;
+    --ring-offset: #0A0A0A;
+
+    /* Tokens del Reloj Flip (Modo Oscuro) */
+    --flip-bg-top: #262626;
+    --flip-bg-bottom: #171717;
+    --flip-text: #FAFAFA;
+    --flip-shadow: 0 4px 8px -1px rgba(0, 0, 0, 0.4);
+    --flip-divider: rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* ==========================================================================
+   Reset y Base
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Geist', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-main);
+  line-height: 1.5;
+  min-height: 100vh;
+  padding: 1.5rem 1rem 3rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   Contenedor Principal y Layout
+   ========================================================================== */
+.app-container {
+  max-width: 620px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-bottom: 0.5rem;
+}
+
+.header-info {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.app-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+.app-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 580px) {
+  .app-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .header-info {
+    text-align: center;
+    align-items: center;
+  }
+}
+
+.app-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ==========================================================================
+   Tarjetas (Cards)
+   ========================================================================== */
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 1rem;
+}
+
+.card-eyebrow {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+/* ==========================================================================
+   Sección de Racha
+   ========================================================================== */
+.streak-card {
+  text-align: center;
+  padding: 1.5rem 1.25rem;
+}
+
+.streak-display {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.streak-icon {
+  font-size: 2.75rem;
+  line-height: 1;
+}
+
+.streak-number {
+  font-family: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 3.25rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text-main);
+}
+
+.streak-label {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.streak-status {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Formulario e Inputs
+   ========================================================================== */
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-main);
+  margin-bottom: 0.375rem;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: var(--text-main);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-group input[type="date"],
+.form-group input[type="number"] {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+}
+
+.form-group input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--ring-offset), 0 0 0 4px var(--primary);
+}
+
+/* Botón de acción principal */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-family: inherit;
+  color: #FFFFFF;
+  background-color: var(--primary);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.15s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-primary:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring-offset), 0 0 0 4px var(--primary);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+/* ==========================================================================
+   Historial de Sesiones
+   ========================================================================== */
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.list-header .card-title {
+  margin-bottom: 0;
+}
+
+.badge-counter {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.2rem 0.5rem;
+  background-color: var(--bg-surface-subtle);
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  color: var(--text-muted);
+}
+
+.session-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.session-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.875rem;
+  background-color: var(--bg-surface-subtle);
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+}
+
+.session-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.session-topic {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-main);
+  word-break: break-word;
+}
+
+.session-date {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.session-minutes {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--primary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  padding: 0.25rem 0.5rem;
+  white-space: nowrap;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 1.5rem 0.5rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Chatbot Consejero de Estudio (Gemini IA)
+   ========================================================================== */
+.chat-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.chat-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chat-header .card-title {
+  margin-bottom: 0;
+}
+
+.badge-ai {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  padding: 0.15rem 0.45rem;
+  background-color: rgba(99, 102, 241, 0.12);
+  color: var(--primary);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  border-radius: 9999px;
+  letter-spacing: 0.02em;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-ghost:hover {
+  color: var(--text-main);
+  background-color: var(--bg-surface-subtle);
+}
+
+.btn-ghost:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring-offset), 0 0 0 4px var(--primary);
+}
+
+.chat-description {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+/* Sugerencias Rápidas (Chips) */
+.chat-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-bottom: 0.875rem;
+}
+
+.chip-suggestion {
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-main);
+  background-color: var(--bg-surface-subtle);
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  user-select: none;
+}
+
+.chip-suggestion:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background-color: var(--bg-surface);
+}
+
+.chip-suggestion:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring-offset), 0 0 0 4px var(--primary);
+}
+
+/* Contenedor de Mensajes */
+.chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 220px;
+  max-height: 380px;
+  overflow-y: auto;
+  padding: 0.875rem;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+  scroll-behavior: smooth;
+}
+
+/* Burbujas de Chat */
+.chat-bubble {
+  display: flex;
+  width: 100%;
+}
+
+.user-bubble {
+  justify-content: flex-end;
+}
+
+.user-bubble .bubble-content {
+  background-color: var(--primary);
+  color: #FFFFFF;
+  border-radius: 12px 12px 2px 12px;
+  padding: 0.625rem 0.875rem;
+  max-width: 85%;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  word-break: break-word;
+  box-shadow: var(--shadow-sm);
+}
+
+.bot-bubble {
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.bubble-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background-color: var(--bg-surface-subtle);
+  border: 1px solid var(--border-default);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.bot-bubble .bubble-content {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  color: var(--text-main);
+  border-radius: 2px 12px 12px 12px;
+  padding: 0.625rem 0.875rem;
+  max-width: 88%;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  word-break: break-word;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Formato dentro de los mensajes del bot */
+.bubble-content p {
+  margin: 0 0 0.5rem;
+}
+
+.bubble-content p:last-child {
+  margin-bottom: 0;
+}
+
+.bubble-content strong {
+  font-weight: 600;
+}
+
+.bubble-content ul,
+.bubble-content ol {
+  margin: 0.35rem 0 0.5rem;
+  padding-left: 1.25rem;
+}
+
+.bubble-content li {
+  margin-bottom: 0.25rem;
+}
+
+.bubble-content li:last-child {
+  margin-bottom: 0;
+}
+
+.bubble-content code {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.8125rem;
+  background-color: var(--bg-surface-subtle);
+  border: 1px solid var(--border-default);
+  padding: 0.15rem 0.35rem;
+  border-radius: 4px;
+}
+
+.bubble-content .chat-error {
+  color: #DC2626;
+  font-weight: 500;
+}
+
+@media (prefers-color-scheme: dark) {
+  .bubble-content .chat-error {
+    color: #F87171;
+  }
+}
+
+/* Indicador de escritura (Thinking / Loading) */
+.typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0;
+}
+
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--text-muted);
+  border-radius: 50%;
+  animation: typingBounce 1.2s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typingBounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+/* Formulario del Chat */
+.chat-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.chat-input {
+  flex: 1;
+  padding: 0.625rem 0.75rem;
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: var(--text-main);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.chat-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+.chat-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--ring-offset), 0 0 0 4px var(--primary);
+}
+
+.btn-chat-submit {
+  width: auto;
+  min-width: 80px;
+  padding: 0.625rem 1rem;
+  white-space: nowrap;
+}
+
+.btn-chat-submit:disabled,
+.chat-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Reloj Flip (Flip Clock)
+   ========================================================================== */
+.flip-clock-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 580px) {
+  .flip-clock-container {
+    align-items: center;
+  }
+}
+
+.clock-toolbar-normal {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+}
+
+/* Ocultar controles de pantalla completa en la vista normal */
+.fullscreen-controls {
+  display: none;
+}
+
+/* Dropdown y Selector Arcoíris Pastel (exclusivo para pantalla completa) */
+.pastel-selector-wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.fs-control-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1.05rem;
+  background-color: var(--flocus-bg-card, #FFBA99);
+  border: 1px solid var(--flocus-btn-border, rgba(0, 0, 0, 0.12));
+  border-radius: 9999px;
+  color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  user-select: none;
+}
+
+.fs-control-pill:hover {
+  background-color: var(--flocus-bg-bottom, #F5A882);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
+.fs-control-pill:active {
+  transform: translateY(0);
+}
+
+.fs-control-pill:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--primary);
+}
+
+.fs-pill-exit {
+  background-color: var(--flocus-bg-card, #FFBA99);
+  border: 1px solid var(--flocus-btn-border, rgba(0, 0, 0, 0.12));
+  color: #FFFFFF;
+}
+
+.fs-pill-exit:hover {
+  background-color: var(--flocus-bg-bottom, #F5A882);
+}
+
+.fs-icon {
+  font-size: 0.9375rem;
+  line-height: 1;
+}
+
+/* Menú de paleta arcoíris pastel estilo Flocus (abre hacia arriba) */
+.pastel-palette-menu {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  top: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--flocus-bg-card, #FFBA99);
+  border: 1px solid var(--flocus-btn-border, rgba(0, 0, 0, 0.15));
+  border-radius: 12px;
+  padding: 0.75rem;
+  box-shadow: 0 -12px 30px rgba(0, 0, 0, 0.25);
+  z-index: 100001;
+  min-width: 215px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pastel-palette-menu[hidden] {
+  display: none !important;
+}
+
+.pastel-menu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.1rem;
+}
+
+.pastel-menu-title {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.pastel-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.45rem;
+}
+
+.pastel-swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--swatch-card, rgba(255, 255, 255, 0.85));
+  background: linear-gradient(135deg, var(--swatch-screen) 50%, var(--swatch-card) 50%);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  padding: 0;
+  outline: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.pastel-swatch:hover {
+  transform: scale(1.2);
+}
+
+.pastel-swatch.active {
+  box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--primary);
+  transform: scale(1.15);
+}
+
+.pastel-swatch:focus-visible {
+  box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--primary);
+}
+
+.pastel-custom-divider {
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.25);
+  margin: 0.15rem 0;
+}
+
+.pastel-custom-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  padding: 0.25rem 0.35rem;
+  border-radius: 6px;
+  transition: background-color 0.15s ease;
+  user-select: none;
+}
+
+.pastel-custom-label:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.rainbow-circle {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: conic-gradient(from 180deg at 50% 50%, #FF9AA2, #FFB7B2, #FFDAC1, #E2F0CB, #B5EAD7, #C7CEEA, #FF9AA2);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.pastel-custom-text {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.clock-btn-control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: 6px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  box-shadow: var(--shadow-sm);
+  user-select: none;
+}
+
+.clock-btn-control:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background-color: var(--bg-surface-subtle);
+}
+
+.clock-btn-control:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring-offset), 0 0 0 4px var(--primary);
+}
+
+.control-icon {
+  font-size: 0.8125rem;
+  line-height: 1;
+}
+
+.control-icon-svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Ocultar visualmente el input nativo de color para activarlo mediante su etiqueta */
+.sr-color-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  padding: 0;
+  border: none;
+}
+
+.flip-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.375rem 0.625rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.flip-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.flip-card {
+  position: relative;
+  width: 42px;
+  height: 52px;
+  perspective: 300px;
+  border-radius: 6px;
+  box-shadow: var(--flip-shadow);
+}
+
+/* Muescas mecánicas en los laterales que simulan el eje de giro */
+.flip-card::before,
+.flip-card::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 2px);
+  width: 3px;
+  height: 4px;
+  background-color: var(--bg-surface);
+  z-index: 5;
+  border-radius: 1px;
+}
+
+.flip-card::before {
+  left: -1px;
+}
+
+.flip-card::after {
+  right: -1px;
+}
+
+/* Mitades superior e inferior */
+.flip-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 26px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  color: var(--flip-text);
+  font-family: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-half span {
+  position: absolute;
+  width: 100%;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  left: 0;
+}
+
+/* Mitad superior: anclada arriba */
+.flip-half-top {
+  top: 0;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  background-color: var(--flip-bg-top);
+  border-bottom: 1px solid var(--flip-divider);
+  transform-origin: bottom;
+}
+
+.flip-half-top span {
+  top: 0;
+}
+
+/* Mitad inferior: anclada abajo */
+.flip-half-bottom {
+  top: 26px;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+  background-color: var(--flip-bg-bottom);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transform-origin: top;
+}
+
+.flip-half-bottom span {
+  bottom: 0;
+}
+
+/* Capas estáticas de fondo */
+.flip-bg-top {
+  z-index: 1;
+}
+
+.flip-bg-bottom {
+  z-index: 1;
+}
+
+/* Capas animadas (solapas abatibles) */
+.flip-flap-top {
+  z-index: 2;
+  transform: rotateX(0deg);
+}
+
+.flip-flap-bottom {
+  z-index: 2;
+  transform: rotateX(90deg);
+  visibility: hidden;
+}
+
+/* Animación de giro hacia abajo */
+.flip-card.flipping .flip-flap-top {
+  animation: flipTopAnim 0.25s ease-in forwards;
+}
+
+.flip-card.flipping .flip-flap-bottom {
+  animation: flipBottomAnim 0.25s ease-out 0.25s forwards;
+}
+
+@keyframes flipTopAnim {
+  0% {
+    transform: rotateX(0deg);
+  }
+
+  100% {
+    transform: rotateX(-90deg);
+    visibility: hidden;
+  }
+}
+
+@keyframes flipBottomAnim {
+  0% {
+    transform: rotateX(90deg);
+    visibility: visible;
+  }
+
+  100% {
+    transform: rotateX(0deg);
+    visibility: visible;
+  }
+}
+
+/* Separadores de dos puntos */
+.flip-separator {
+  font-family: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 0.875rem;
+  line-height: 1;
+  padding: 0 0.1rem;
+}
+
+/* Etiquetas inferiores (Horas, Min, Seg) */
+.flip-label {
+  font-family: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Reloj Flip: Modo Pantalla Completa
+   ========================================================================== */
+.flip-clock-container:fullscreen,
+.flip-clock-container:-webkit-full-screen,
+.flip-clock-container.is-fullscreen {
+  width: 100vw !important;
+  height: 100vh !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99999 !important;
+  background-color: var(--flocus-bg-screen, #121212) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 2rem !important;
+  margin: 0 !important;
+  cursor: none !important;
+  transition: background-color 0.3s ease;
+}
+
+.flip-clock-container:fullscreen *,
+.flip-clock-container:-webkit-full-screen *,
+.flip-clock-container.is-fullscreen * {
+  cursor: none !important;
+}
+
+/* Cuando el usuario mueve el ratón en pantalla completa, mostramos temporalmente el cursor y controles */
+.flip-clock-container:fullscreen.user-active,
+.flip-clock-container:-webkit-full-screen.user-active,
+.flip-clock-container.is-fullscreen.user-active {
+  cursor: default !important;
+}
+
+.flip-clock-container:fullscreen.user-active *,
+.flip-clock-container:-webkit-full-screen.user-active *,
+.flip-clock-container.is-fullscreen.user-active * {
+  cursor: default !important;
+}
+
+.flip-clock-container:fullscreen .clock-toolbar-normal,
+.flip-clock-container:-webkit-full-screen .clock-toolbar-normal,
+.flip-clock-container.is-fullscreen .clock-toolbar-normal {
+  display: none !important;
+}
+
+/* Barra flotante de controles en pantalla completa: abajo centrado */
+.flip-clock-container:fullscreen .fullscreen-controls,
+.flip-clock-container:-webkit-full-screen .fullscreen-controls,
+.flip-clock-container.is-fullscreen .fullscreen-controls {
+  position: fixed !important;
+  bottom: 2.25rem !important;
+  top: auto !important;
+  left: 50% !important;
+  transform: translateX(-50%) translateY(12px) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.625rem !important;
+  z-index: 100000 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Solo cuando el usuario mueve el ratón en pantalla completa se muestran los controles */
+.flip-clock-container:fullscreen.user-active .fullscreen-controls,
+.flip-clock-container:-webkit-full-screen.user-active .fullscreen-controls,
+.flip-clock-container.is-fullscreen.user-active .fullscreen-controls {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: translateX(-50%) translateY(0) !important;
+}
+
+/* Ocultar etiquetas HORAS / MIN / SEG en pantalla completa si se deja quieto el ratón */
+.flip-clock-container:fullscreen .flip-label,
+.flip-clock-container:-webkit-full-screen .flip-label,
+.flip-clock-container.is-fullscreen .flip-label {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition: opacity 0.3s ease, visibility 0.3s ease !important;
+}
+
+/* Cuando se mueve el ratón en pantalla completa se muestran las etiquetas */
+.flip-clock-container:fullscreen.user-active .flip-label,
+.flip-clock-container:-webkit-full-screen.user-active .flip-label,
+.flip-clock-container.is-fullscreen.user-active .flip-label {
+  opacity: 0.65 !important;
+  visibility: visible !important;
+}
+
+.flip-clock-container:fullscreen .flip-clock,
+.flip-clock-container:-webkit-full-screen .flip-clock,
+.flip-clock-container.is-fullscreen .flip-clock {
+  padding: clamp(1rem, 3vw, 2.5rem);
+  gap: clamp(0.5rem, 1.5vw, 1.25rem);
+  border-radius: 16px;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   Opción para poner o quitar los segundos (hide-seconds)
+   ========================================================================== */
+.flip-clock.hide-seconds #flip-sep-seconds,
+.flip-clock.hide-seconds #flip-unit-seconds {
+  display: none !important;
+}
+
+/* Escalado mayor y centrado de horas y minutos al ocultar segundos en pantalla completa */
+.flip-clock-container:fullscreen .flip-clock.hide-seconds .flip-card,
+.flip-clock-container:-webkit-full-screen .flip-clock.hide-seconds .flip-card,
+.flip-clock-container.is-fullscreen .flip-clock.hide-seconds .flip-card {
+  width: clamp(110px, 22vw, 230px);
+  height: clamp(140px, 28vw, 290px);
+}
+
+.flip-clock-container:fullscreen .flip-clock.hide-seconds .flip-half,
+.flip-clock-container:-webkit-full-screen .flip-clock.hide-seconds .flip-half,
+.flip-clock-container.is-fullscreen .flip-clock.hide-seconds .flip-half {
+  height: clamp(70px, 14vw, 145px);
+  font-size: clamp(4.5rem, 13vw, 9.5rem);
+}
+
+.flip-clock-container:fullscreen .flip-clock.hide-seconds .flip-half-bottom,
+.flip-clock-container:-webkit-full-screen .flip-clock.hide-seconds .flip-half-bottom,
+.flip-clock-container.is-fullscreen .flip-clock.hide-seconds .flip-half-bottom {
+  top: clamp(70px, 14vw, 145px);
+}
+
+.flip-clock-container:fullscreen .flip-clock.hide-seconds .flip-half span,
+.flip-clock-container:-webkit-full-screen .flip-clock.hide-seconds .flip-half span,
+.flip-clock-container.is-fullscreen .flip-clock.hide-seconds .flip-half span {
+  height: clamp(140px, 28vw, 290px);
+}
+
+.flip-clock-container:fullscreen .flip-clock.hide-seconds .flip-separator,
+.flip-clock-container:-webkit-full-screen .flip-clock.hide-seconds .flip-separator,
+.flip-clock-container.is-fullscreen .flip-clock.hide-seconds .flip-separator {
+  font-size: clamp(3.5rem, 9vw, 7.5rem);
+  margin-bottom: clamp(1.8rem, 4.5vw, 3.8rem);
+}
+
+.flip-clock-container:fullscreen .flip-card,
+.flip-clock-container:-webkit-full-screen .flip-card,
+.flip-clock-container.is-fullscreen .flip-card {
+  width: clamp(80px, 16vw, 180px);
+  height: clamp(110px, 22vw, 240px);
+  border-radius: 12px;
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.55), 0 8px 16px -6px rgba(0, 0, 0, 0.4);
+}
+
+.flip-clock-container:fullscreen .flip-half,
+.flip-clock-container:-webkit-full-screen .flip-half,
+.flip-clock-container.is-fullscreen .flip-half {
+  height: clamp(55px, 11vw, 120px);
+  font-size: clamp(3.5rem, 10vw, 8rem);
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.flip-clock-container:fullscreen .flip-half-top,
+.flip-clock-container:-webkit-full-screen .flip-half-top,
+.flip-clock-container.is-fullscreen .flip-half-top {
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  background-color: var(--flocus-bg-card, #FFBA99) !important;
+}
+
+.flip-clock-container:fullscreen .flip-half-bottom,
+.flip-clock-container:-webkit-full-screen .flip-half-bottom,
+.flip-clock-container.is-fullscreen .flip-half-bottom {
+  top: clamp(55px, 11vw, 120px);
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  background-color: var(--flocus-bg-bottom, #F5A882) !important;
+}
+
+.flip-clock-container:fullscreen .flip-half span,
+.flip-clock-container:-webkit-full-screen .flip-half span,
+.flip-clock-container.is-fullscreen .flip-half span {
+  height: clamp(110px, 22vw, 240px);
+}
+
+.flip-clock-container:fullscreen .flip-separator,
+.flip-clock-container:-webkit-full-screen .flip-separator,
+.flip-clock-container.is-fullscreen .flip-separator {
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  margin-bottom: clamp(1.2rem, 3.5vw, 3rem);
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  opacity: 0.9;
+}
+
+.flip-clock-container:fullscreen .flip-label,
+.flip-clock-container:-webkit-full-screen .flip-label,
+.flip-clock-container.is-fullscreen .flip-label {
+  font-size: clamp(0.75rem, 1.6vw, 1.25rem);
+  margin-top: 0.6rem;
+}
+
+/* ==========================================================================
+   Accesibilidad de movimiento
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .flip-card .flip-flap-top,
+  .flip-card .flip-flap-bottom {
+    display: none !important;
+  }
+}

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diario de Estudio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="header-info">
+        <h1 class="app-title">Diario de Estudio</h1>
+        <p class="app-subtitle">Registra tus sesiones diarias y mantén encendido tu hábito.</p>
+      </div>
+
+      <!-- Contenedor del Reloj Flip y sus controles -->
+      <div id="flip-clock-container" class="flip-clock-container">
+        <!-- Barra de herramientas en modo normal: solo botón para pantalla completa -->
+        <div class="clock-toolbar-normal" aria-label="Controles del reloj">
+          <button type="button" id="btn-fullscreen-clock" class="clock-btn-control" title="Pantalla completa (Esc para salir)" aria-label="Ver reloj en pantalla completa">
+            <svg class="control-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Controles exclusivos de pantalla completa (aparecen solo al mover el ratón) -->
+        <div id="fullscreen-controls" class="fullscreen-controls" aria-label="Controles de pantalla completa">
+          <!-- Selector de color pastel arcoíris -->
+          <div class="pastel-selector-wrapper">
+            <button type="button" id="btn-fullscreen-palette" class="fs-control-pill" title="Elegir color pastel" aria-label="Elegir color pastel" aria-expanded="false" aria-haspopup="true">
+              <span class="fs-icon" aria-hidden="true">🎨</span>
+              <span>Color</span>
+            </button>
+
+            <!-- Menú desplegable arcoíris pastel estilo Flocus -->
+            <div id="pastel-palette-menu" class="pastel-palette-menu" role="dialog" aria-label="Temas de color Flocus" hidden>
+              <div class="pastel-menu-header">
+                <span class="pastel-menu-title">Temas Flocus</span>
+              </div>
+              <div class="pastel-grid" role="group" aria-label="Seleccionar tema">
+                <button type="button" class="pastel-swatch" data-theme="peach-flocus" title="Peach Flocus (#FFD1BB)" style="--swatch-screen: #FFD1BB; --swatch-card: #FFBA99;"></button>
+                <button type="button" class="pastel-swatch" data-theme="sage-matcha" title="Sage Matcha" style="--swatch-screen: #DDE5B6; --swatch-card: #BED097;"></button>
+                <button type="button" class="pastel-swatch" data-theme="sky-blue" title="Sky Blue" style="--swatch-screen: #D0E3F5; --swatch-card: #A8CAED;"></button>
+                <button type="button" class="pastel-swatch" data-theme="lavender-mist" title="Lavender Mist" style="--swatch-screen: #E4DBF5; --swatch-card: #C4B4E8;"></button>
+                <button type="button" class="pastel-swatch" data-theme="blush-rose" title="Blush Rose" style="--swatch-screen: #FAD2E1; --swatch-card: #F1A5C1;"></button>
+                <button type="button" class="pastel-swatch" data-theme="butter-yellow" title="Butter Yellow" style="--swatch-screen: #FDF0CD; --swatch-card: #F1D57F;"></button>
+                <button type="button" class="pastel-swatch" data-theme="sand-cream" title="Sand Cream" style="--swatch-screen: #EFE6DD; --swatch-card: #D0BDB0;"></button>
+                <button type="button" class="pastel-swatch" data-theme="dark-classic" title="Dark Classic" style="--swatch-screen: #121212; --swatch-card: #242426;"></button>
+                <button type="button" class="pastel-swatch" data-theme="oled-black" title="OLED Black" style="--swatch-screen: #000000; --swatch-card: #18181A;"></button>
+                <button type="button" class="pastel-swatch" data-theme="midnight-navy" title="Midnight Navy" style="--swatch-screen: #0F172A; --swatch-card: #1E293B;"></button>
+              </div>
+              <div class="pastel-custom-divider"></div>
+              <label for="flip-color-picker" class="pastel-custom-label" title="Selector libre de color">
+                <span class="rainbow-circle" aria-hidden="true">
+                  <input type="color" id="flip-color-picker" class="sr-color-input" value="#FFD1BB" aria-label="Selector libre de color">
+                </span>
+                <span class="pastel-custom-text">Color libre</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Alternar segundos (poner o quitar) -->
+          <button type="button" id="btn-toggle-seconds" class="fs-control-pill" title="Mostrar u ocultar los segundos" aria-label="Mostrar u ocultar los segundos">
+            <span class="fs-icon" aria-hidden="true">⏱️</span>
+            <span id="txt-toggle-seconds">Segundos: ON</span>
+          </button>
+
+          <!-- Salir de pantalla completa -->
+          <button type="button" id="btn-exit-fullscreen" class="fs-control-pill fs-pill-exit" title="Salir de pantalla completa (Esc)" aria-label="Salir de pantalla completa">
+            <span>✕ Salir</span>
+          </button>
+        </div>
+
+        <time id="flip-clock" class="flip-clock" aria-label="Hora actual">
+          <div class="flip-unit">
+            <div class="flip-card" id="flip-hours" aria-hidden="true">
+              <div class="flip-half flip-half-top flip-bg-top"><span>00</span></div>
+              <div class="flip-half flip-half-bottom flip-bg-bottom"><span>00</span></div>
+              <div class="flip-half flip-half-top flip-flap-top"><span>00</span></div>
+              <div class="flip-half flip-half-bottom flip-flap-bottom"><span>00</span></div>
+            </div>
+            <span class="flip-label">HORAS</span>
+          </div>
+
+          <span class="flip-separator" aria-hidden="true">:</span>
+
+          <div class="flip-unit">
+            <div class="flip-card" id="flip-minutes" aria-hidden="true">
+              <div class="flip-half flip-half-top flip-bg-top"><span>00</span></div>
+              <div class="flip-half flip-half-bottom flip-bg-bottom"><span>00</span></div>
+              <div class="flip-half flip-half-top flip-flap-top"><span>00</span></div>
+              <div class="flip-half flip-half-bottom flip-flap-bottom"><span>00</span></div>
+            </div>
+            <span class="flip-label">MIN</span>
+          </div>
+
+          <span class="flip-separator flip-separator-seconds" id="flip-sep-seconds" aria-hidden="true">:</span>
+
+          <div class="flip-unit flip-unit-seconds" id="flip-unit-seconds">
+            <div class="flip-card" id="flip-seconds" aria-hidden="true">
+              <div class="flip-half flip-half-top flip-bg-top"><span>00</span></div>
+              <div class="flip-half flip-half-bottom flip-bg-bottom"><span>00</span></div>
+              <div class="flip-half flip-half-top flip-flap-top"><span>00</span></div>
+              <div class="flip-half flip-half-bottom flip-flap-bottom"><span>00</span></div>
+            </div>
+            <span class="flip-label">SEG</span>
+          </div>
+        </time>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- Racha actual -->
+      <section class="card streak-card" aria-label="Racha de estudio">
+        <span class="card-eyebrow">Racha actual</span>
+        <div class="streak-display">
+          <span class="streak-icon" aria-hidden="true">🔥</span>
+          <span id="racha-dias" class="streak-number">0</span>
+          <span class="streak-label">días seguidos</span>
+        </div>
+        <p id="racha-mensaje" class="streak-status">¡Registra tu estudio de hoy para iniciar tu racha!</p>
+      </section>
+
+      <!-- Formulario para registrar sesión -->
+      <section class="card form-card">
+        <h2 class="card-title">Nueva sesión</h2>
+        <form id="formulario-sesion" novalidate>
+          <div class="form-group">
+            <label for="fecha">Fecha</label>
+            <input type="date" id="fecha" name="fecha" required>
+          </div>
+
+          <div class="form-group">
+            <label for="tema">Tema</label>
+            <input type="text" id="tema" name="tema" required placeholder="Ej. JavaScript asíncrono, CSS Grid...">
+          </div>
+
+          <div class="form-group">
+            <label for="minutos">Minutos de estudio</label>
+            <input type="number" id="minutos" name="minutos" min="1" step="1" required placeholder="Ej. 45">
+          </div>
+
+          <button type="submit" class="btn-primary">Registrar sesión</button>
+        </form>
+      </section>
+
+      <!-- Consejero de Estudio IA (Chatbot Gemini) -->
+      <section class="card chat-card" aria-label="Consejero de Estudio IA">
+        <div class="chat-header">
+          <div class="chat-title-group">
+            <h2 class="card-title">Consejero de Estudio</h2>
+            <span class="badge-ai">Gemini IA</span>
+          </div>
+          <button type="button" id="btn-limpiar-chat" class="btn-ghost" title="Reiniciar conversación" aria-label="Reiniciar conversación">
+            Limpiar chat
+          </button>
+        </div>
+
+        <p class="chat-description">Consulta técnicas de memorización, organización, concentración o cómo estructurar tus repasos.</p>
+
+        <!-- Sugerencias rápidas -->
+        <div class="chat-suggestions" aria-label="Preguntas rápidas sugeridas">
+          <button type="button" class="chip-suggestion" data-prompt="¿Cómo aplico la técnica Pomodoro paso a paso para ser más productivo?">⏱️ Pomodoro</button>
+          <button type="button" class="chip-suggestion" data-prompt="¿Qué estrategias puedo usar para evitar distracciones con el móvil mientras estudio?">📵 Cero distracciones</button>
+          <button type="button" class="chip-suggestion" data-prompt="¿Qué es el Active Recall y cómo lo aplico en mis sesiones de estudio?">🧠 Active Recall</button>
+          <button type="button" class="chip-suggestion" data-prompt="¿Cómo estructurar un repaso rápido si solo dispongo de 30 o 45 minutos?">⚡ Repaso exprés</button>
+        </div>
+
+        <!-- Historial visual de mensajes -->
+        <div id="chat-mensajes" class="chat-messages" role="log" aria-live="polite">
+          <div class="chat-bubble bot-bubble">
+            <div class="bubble-avatar" aria-hidden="true">💡</div>
+            <div class="bubble-content">
+              <p>¡Hola! 👋 Soy tu tutor de estudio con IA. ¿En qué tema, técnica o hábito de estudio te gustaría que te ayude hoy?</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulario para escribir consultas -->
+        <form id="formulario-chat" class="chat-form" novalidate>
+          <input 
+            type="text" 
+            id="chat-input" 
+            class="chat-input" 
+            placeholder="Pregunta un consejo de estudio..." 
+            autocomplete="off" 
+            required 
+            aria-label="Escribe tu consulta de estudio"
+          >
+          <button type="submit" id="chat-submit" class="btn-primary btn-chat-submit">
+            Enviar
+          </button>
+        </form>
+      </section>
+
+      <!-- Lista de sesiones -->
+      <section class="card list-card">
+        <div class="list-header">
+          <h2 class="card-title">Historial de sesiones</h2>
+          <span id="total-sesiones" class="badge-counter">0 sesiones</span>
+        </div>
+        <ul id="lista-sesiones" class="session-list" aria-live="polite"></ul>
+        <p id="estado-vacio" class="empty-state">No hay sesiones registradas todavía. ¡Añade tu primera sesión arriba!</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
