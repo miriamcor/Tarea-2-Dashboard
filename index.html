@@ -40,7 +40,8 @@
                 <span class="pastel-menu-title">Temas Flocus</span>
               </div>
               <div class="pastel-grid" role="group" aria-label="Seleccionar tema">
-                <button type="button" class="pastel-swatch" data-theme="peach-flocus" title="Peach Flocus (#FFD1BB)" style="--swatch-screen: #FFD1BB; --swatch-card: #FFBA99;"></button>
+                <button type="button" class="pastel-swatch" data-theme="minimal-sky" title="Minimal Sky (#D5EEFD)" style="--swatch-screen: #D5EEFD; --swatch-card: #9DD5EA;"></button>
+                <button type="button" class="pastel-swatch" data-theme="peach-flocus" title="Peach Sunset (#FFD1BB)" style="--swatch-screen: #FFD1BB; --swatch-card: #FFBA99;"></button>
                 <button type="button" class="pastel-swatch" data-theme="sage-matcha" title="Sage Matcha" style="--swatch-screen: #DDE5B6; --swatch-card: #BED097;"></button>
                 <button type="button" class="pastel-swatch" data-theme="sky-blue" title="Sky Blue" style="--swatch-screen: #D0E3F5; --swatch-card: #A8CAED;"></button>
                 <button type="button" class="pastel-swatch" data-theme="lavender-mist" title="Lavender Mist" style="--swatch-screen: #E4DBF5; --swatch-card: #C4B4E8;"></button>
@@ -54,7 +55,7 @@
               <div class="pastel-custom-divider"></div>
               <label for="flip-color-picker" class="pastel-custom-label" title="Selector libre de color">
                 <span class="rainbow-circle" aria-hidden="true">
-                  <input type="color" id="flip-color-picker" class="sr-color-input" value="#FFD1BB" aria-label="Selector libre de color">
+                  <input type="color" id="flip-color-picker" class="sr-color-input" value="#D5EEFD" aria-label="Selector libre de color">
                 </span>
                 <span class="pastel-custom-text">Color libre</span>
               </label>
@@ -64,7 +65,7 @@
           <!-- Alternar segundos (poner o quitar) -->
           <button type="button" id="btn-toggle-seconds" class="fs-control-pill" title="Mostrar u ocultar los segundos" aria-label="Mostrar u ocultar los segundos">
             <span class="fs-icon" aria-hidden="true">⏱️</span>
-            <span id="txt-toggle-seconds">Segundos: ON</span>
+            <span id="txt-toggle-seconds">Segundos: OFF</span>
           </button>
 
           <!-- Salir de pantalla completa -->
@@ -73,7 +74,7 @@
           </button>
         </div>
 
-        <time id="flip-clock" class="flip-clock" aria-label="Hora actual">
+        <time id="flip-clock" class="flip-clock hide-seconds" aria-label="Hora actual">
           <div class="flip-unit">
             <div class="flip-card" id="flip-hours" aria-hidden="true">
               <div class="flip-half flip-half-top flip-bg-top"><span>00</span></div>
@@ -210,4 +211,3 @@
   <script src="app.js"></script>
 </body>
 </html>
-

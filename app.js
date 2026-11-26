@@ -237,85 +237,93 @@ const STORAGE_CLOCK_THEME_KEY = 'reloj_tema_flocus';
 const STORAGE_CLOCK_SECONDS_KEY = 'reloj_mostrar_segundos';
 
 /**
- * Paletas de colores oficiales Flocus (flocus.com/online-flip-clock):
- * El fondo ambiental tiñe la pantalla, el recuadro adopta un tono armonizado y los números van en blanco.
- * Ejemplo oficial: Fondo #FFD1BB -> Recuadro #FFBA99 -> Números #FFFFFF.
+ * Paletas de colores oficiales Flocus / Minimalistas:
+ * El fondo tiñe la pantalla, las tarjetas adoptan un color armónico suave (idéntico arriba y abajo, diseño flat minimalista)
+ * y los números van en blanco puro (#FFFFFF).
+ * El tema por defecto es 'minimal-sky' inspirado en la estética limpia y minimalista.
  */
 const TEMAS_FLOCUS = {
+  'minimal-sky': {
+    nombre: 'Minimal Sky',
+    bgPantalla: '#D5EEFD',
+    bgTarjeta: '#9DD5EA',
+    bgInferior: '#9DD5EA',
+    colorTexto: '#FFFFFF'
+  },
   'peach-flocus': {
     nombre: 'Peach Sunset',
     bgPantalla: '#FFD1BB',
     bgTarjeta: '#FFBA99',
-    bgInferior: '#F5A882',
+    bgInferior: '#FFBA99',
     colorTexto: '#FFFFFF'
   },
   'sage-matcha': {
     nombre: 'Sage Matcha',
     bgPantalla: '#DDE5B6',
     bgTarjeta: '#BED097',
-    bgInferior: '#A8BC78',
+    bgInferior: '#BED097',
     colorTexto: '#FFFFFF'
   },
   'sky-blue': {
     nombre: 'Sky Blue',
     bgPantalla: '#D0E3F5',
     bgTarjeta: '#A8CAED',
-    bgInferior: '#94BAE0',
+    bgInferior: '#A8CAED',
     colorTexto: '#FFFFFF'
   },
   'lavender-mist': {
     nombre: 'Lavender Mist',
     bgPantalla: '#E4DBF5',
     bgTarjeta: '#C4B4E8',
-    bgInferior: '#B2A0DB',
+    bgInferior: '#C4B4E8',
     colorTexto: '#FFFFFF'
   },
   'blush-rose': {
     nombre: 'Blush Rose',
     bgPantalla: '#FAD2E1',
     bgTarjeta: '#F1A5C1',
-    bgInferior: '#E28FB0',
+    bgInferior: '#F1A5C1',
     colorTexto: '#FFFFFF'
   },
   'butter-yellow': {
     nombre: 'Butter Yellow',
     bgPantalla: '#FDF0CD',
     bgTarjeta: '#F1D57F',
-    bgInferior: '#E2C265',
+    bgInferior: '#F1D57F',
     colorTexto: '#FFFFFF'
   },
   'sand-cream': {
     nombre: 'Sand Cream',
     bgPantalla: '#EFE6DD',
     bgTarjeta: '#D0BDB0',
-    bgInferior: '#BFABA0',
+    bgInferior: '#D0BDB0',
     colorTexto: '#FFFFFF'
   },
   'dark-classic': {
     nombre: 'Dark Classic',
     bgPantalla: '#121212',
     bgTarjeta: '#242426',
-    bgInferior: '#1A1A1C',
+    bgInferior: '#242426',
     colorTexto: '#FFFFFF'
   },
   'oled-black': {
     nombre: 'OLED Black',
     bgPantalla: '#000000',
     bgTarjeta: '#18181A',
-    bgInferior: '#111112',
+    bgInferior: '#18181A',
     colorTexto: '#FFFFFF'
   },
   'midnight-navy': {
     nombre: 'Midnight Navy',
     bgPantalla: '#0F172A',
     bgTarjeta: '#1E293B',
-    bgInferior: '#151E2E',
+    bgInferior: '#1E293B',
     colorTexto: '#FFFFFF'
   }
 };
 
-// Estado del conmutador de segundos (poner o quitar)
-let mostrarSegundos = true;
+// Estado del conmutador de segundos (por defecto desactivado para estética minimalista limpia como la imagen)
+let mostrarSegundos = false;
 
 /**
  * Convierte un color HEX a HSL.
@@ -1228,7 +1236,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (flipColorPicker) flipColorPicker.value = colorHex;
     aplicarColorFondoPersonalizado(colorHex);
   } else {
-    aplicarTemaFlocus(colorGuardado || 'peach-flocus');
+    aplicarTemaFlocus(colorGuardado || 'minimal-sky');
   }
 
   // Render inicial al cargar la página
